@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Boomerang — Email 1</title>
+  <style>
+    :root {
+      color-scheme: only light;
+    }
+
+    /* ── Dark-Mode & Gmail iOS Color Lock ── */
+
+    /* Layer 1 – Apple Mail & generic dark-mode clients */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #eeeeee !important;
+      }
+
+      .bg-dark {
+        background: #111111 !important;
+      }
+
+      .bg-footer {
+        background: #0a0a0a !important;
+      }
+
+      .text-muted {
+        color: #9ca3af !important;
+        -webkit-text-fill-color: #9ca3af !important;
+      }
+
+      .text-white {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+      }
+
+      .text-light {
+        color: #e5e7eb !important;
+        -webkit-text-fill-color: #e5e7eb !important;
+      }
+
+      .text-gray {
+        color: #6b7280 !important;
+        -webkit-text-fill-color: #6b7280 !important;
+      }
+
+      .accent-green {
+        color: #22c55e !important;
+        -webkit-text-fill-color: #22c55e !important;
+      }
+    }
+
+    /* Layer 2 – Gmail iOS ([data-ogsc] is set by Gmail when it activates dark-mode transforms) */
+    [data-ogsc] body {
+      background: #eeeeee !important;
+    }
+
+    [data-ogsc] .bg-dark {
+      background: #111111 !important;
+    }
+
+    [data-ogsc] .bg-footer {
+      background: #0a0a0a !important;
+    }
+
+    [data-ogsc] .text-muted {
+      color: #9ca3af !important;
+      -webkit-text-fill-color: #9ca3af !important;
+    }
+
+    [data-ogsc] .text-white {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    [data-ogsc] .text-light {
+      color: #e5e7eb !important;
+      -webkit-text-fill-color: #e5e7eb !important;
+    }
+
+    [data-ogsc] .text-gray {
+      color: #6b7280 !important;
+      -webkit-text-fill-color: #6b7280 !important;
+    }
+
+    [data-ogsc] .accent-green {
+      color: #22c55e !important;
+      -webkit-text-fill-color: #22c55e !important;
+    }
+
+    /* Layer 3 – Gmail scoped specificity (u+.body targets Gmail's wrapper) */
+    u+.body .bg-dark {
+      background: #111111 !important;
+    }
+
+    u+.body .bg-footer {
+      background: #0a0a0a !important;
+    }
+
+    @media only screen and (max-width: 480px) {
+      body {
+        padding: 16px 8px !important;
+      }
+
+      .wrapper {
+        border-radius: 16px !important;
+      }
+
+      .section-pad {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+      }
+
+      .hero-title {
+        font-size: 28px !important;
+      }
+    }
+
+    /* Layer 4 – iPhone "Inverter Cores" (Smart Invert)
+       Quando o Smart Invert está ativo, o iOS aplica filter:invert(1) no root.
+       Aplicar filter:invert(1) no .wrapper cria dupla inversão → cores originais restauradas. */
+    @media (inverted-colors: inverted) {
+      .wrapper {
+        filter: invert(1) !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="body" style="margin:0;padding:40px 16px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+  <div class="wrapper"
+    style="max-width:600px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 8px 48px rgba(0,0,0,0.5);">
+
+    <!-- Header -->
+    <div class="section-pad bg-dark"
+      style="background:#111111 !important;padding:28px 40px;border-bottom: 1px solid #1a1a1a;">
+      <img src="https://assets.dzign-e.app/boomerang/logo_h1_n.png" alt="Boomerang"
+        style="height:36px;width:auto;display:inline-block;" />
+    </div>
+
+    <!-- Hero -->
+    <div class="bg-dark" style="background:#111111 !important;">
+      <div style="line-height:0;text-align:center;padding-top:40px;padding-bottom:32px">
+        <img src="https://assets.dzign-e.app/boomerang/ip-vila-mariana-boomerang-2.png" alt="App Boomerang"
+          style="width:144px;max-width:100%;height:auto;display:inline-block;" />
+      </div>
+      <div style="padding:16px 16px 16px;text-align:center; border-bottom: 1px solid #1a1a1a;">
+        <div class="accent-green"
+          style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#22c55e;margin-bottom:16px;">
+          COMUNICAÇÃO DA IGREJA</div>
+        <div class="mobile-hero-title text-white"
+          style="font-size:32px;font-weight:900;color:#fff;line-height:1.18;letter-spacing:-0.5px;margin-bottom:20px;">
+          Sua igreja ainda usa vários canais<br />de comunicação <span style="color:#22c55e;">separados?</span>
+        </div>
+        <div class="text-gray" style="font-size:16px;color:#6b7280;line-height:1.8;margin-bottom:8px;">
+          Centralize tudo em um <strong class="text-light" style="color:#e5e7eb;">aplicativo próprio</strong> para sua
+          igreja.
+        </div>
+      </div>
+    </div>
+
+    <!-- Corpo -->
+    <div class="section-pad bg-dark" style="background:#111111 !important;padding:16px 40px 48px; text-align: justify;">
+      <div style="padding-top:8px;">
+        <div class="text-muted"
+          style="font-size:16px;color:#9ca3af;line-height:1.8;margin-bottom:18px;text-align:center;">Graça e Paz!
+        </div>
+        <div class="text-muted" style="font-size:16px;color:#9ca3af;line-height:1.8;margin-bottom:18px;">Nós da Dzign-e
+          identificamos que
+          muitas igrejas enfrentam um
+          desafio comum, com uma comunicação espalhada entre WhatsApp, Instagram, site e outros canais, dificultando o
+          acesso
+          dos membros às informações importantes.</div>
+        <div class="text-muted" style="font-size:16px;color:#9ca3af;line-height:1.8;margin-bottom:36px;">Nós
+          desenvolvemos uma solução
+          simples que resolve isso com um <strong class="text-white" style="color:#fff;">aplicativo próprio da sua
+            igreja</strong>,
+          centralizando tudo em um só lugar.</div>
+        <div class="text-muted" style="font-size:16px;color:#9ca3af;line-height:1.8; padding-bottom: 64px;"><strong
+            class="text-white" style="color:#fff;">Podemos te mostrar
+            rapidamente como isso funciona na
+            prática?</strong></div>
+        <a href="https://wa.me/5531984944986"
+          style="display:block;width:66%;margin:0 auto;background:#22c55e;color:#000;font-size:16px;font-weight:800;padding:20px;border-radius:100px;text-decoration:none;text-align:center;">Quero
+          conhecer →</a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-footer"
+      style="background:#0a0a0a !important;border-top:1px solid #1a1a1a;padding:24px 40px;text-align:center;">
+      <img src="https://assets.dzign-e.app/dzigne-logotype-white-green.png" alt="dzign-e"
+        style="height:24px;display:inline-block;opacity:0.8;" />
+    </div>
+
+  </div>
+</body>
+
+</html>

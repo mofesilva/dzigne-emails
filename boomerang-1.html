@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Boomerang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            color-scheme: only light;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: 'Nunito', Arial, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            border: 0;
+            max-width: 100%;
+        }
+
+        .wrap {
+            background: #f0f2f5;
+            padding: 40px 16px 60px;
+        }
+
+        .card {
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.13);
+        }
+
+        .hd {
+            background: #ffffff;
+            padding: 32px 48px;
+            text-align: center;
+        }
+
+        .hero {
+            background: #0d1117;
+            padding: 52px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 360px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(74, 222, 128, 0.14) 0%, rgba(34, 211, 238, 0.08) 40%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.28);
+            color: #4ade80;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 7px 20px;
+            border-radius: 100px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.13;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .grad {
+            background: linear-gradient(90deg, #4ade80 0%, #22d3ee 60%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            font-weight: 600;
+            color: #6b7280;
+            line-height: 1.72;
+            max-width: 400px;
+            margin: 0 auto 44px;
+            position: relative;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: #fff;
+            font-family: 'Nunito', Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 17px 48px;
+            border-radius: 100px;
+            box-shadow: 0 8px 32px rgba(34, 197, 94, 0.38);
+            position: relative;
+        }
+
+        .feats {
+            background: #ffffff;
+            padding: 48px;
+        }
+
+        .feats-eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #9ca3af;
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .feat {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .feat:last-child {
+            margin-bottom: 0;
+        }
+
+        .fi {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #f0fdf4, #ecfeff);
+            border: 1px solid #d1fae5;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .ft {
+            font-size: 15px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .fd {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #0d2218, #091828);
+            padding: 44px 36px;
+            text-align: center;
+        }
+
+        .sn {
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+            background: linear-gradient(90deg, #4ade80, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .sl {
+            font-size: 13px;
+            font-weight: 700;
+            color: #6b7280;
+            letter-spacing: 0.5px;
+        }
+
+        .sec {
+            background: #f9fafb;
+            padding: 48px;
+            text-align: center;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .sec p {
+            font-size: 15px;
+            font-weight: 600;
+            color: #9ca3af;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        .cta2 {
+            display: inline-block;
+            color: #16a34a;
+            font-family: 'Nunito', Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 14px 36px;
+            border-radius: 100px;
+            border: 2px solid #22c55e;
+        }
+
+        .foot {
+            background: #ffffff;
+            border-top: 1px solid #f3f4f6;
+            padding: 32px 48px;
+            text-align: center;
+        }
+
+        .foot-links {
+            margin-bottom: 12px;
+        }
+
+        .foot-links a {
+            color: #d1d5db;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .foot p {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #d1d5db;
+            line-height: 1.8;
+        }
+
+        @media(max-width:600px) {
+            .wrap {
+                padding: 0;
+            }
+
+            .card {
+                border-radius: 0;
+            }
+
+            .hd {
+                padding: 24px;
+            }
+
+            .hero {
+                padding: 40px 24px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .feats {
+                padding: 36px 24px;
+            }
+
+            .sec {
+                padding: 36px 24px;
+            }
+
+            .foot {
+                padding: 28px 24px;
+            }
+        }
+
+        /* ── Dark-Mode & Gmail iOS Color Lock ── */
+
+        /* Layer 1 – Apple Mail & generic dark-mode clients */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #f0f2f5 !important;
+            }
+
+            .wrap {
+                background: #f0f2f5 !important;
+            }
+
+            .hd {
+                background: #ffffff !important;
+            }
+
+            .hero {
+                background: #0d1117 !important;
+            }
+
+            .feats {
+                background: #ffffff !important;
+            }
+
+            .stat {
+                background: linear-gradient(135deg, #0d2218, #091828) !important;
+            }
+
+            .sec {
+                background: #f9fafb !important;
+            }
+
+            .foot {
+                background: #ffffff !important;
+            }
+
+            .badge {
+                color: #4ade80 !important;
+                -webkit-text-fill-color: #4ade80 !important;
+                background: rgba(74, 222, 128, 0.1) !important;
+                border-color: rgba(74, 222, 128, 0.28) !important;
+            }
+
+            .hero h1 {
+                color: #ffffff !important;
+            }
+
+            .hero-sub {
+                color: #6b7280 !important;
+                -webkit-text-fill-color: #6b7280 !important;
+            }
+
+            .feats-eyebrow {
+                color: #9ca3af !important;
+                -webkit-text-fill-color: #9ca3af !important;
+            }
+
+            .ft {
+                color: #111827 !important;
+                -webkit-text-fill-color: #111827 !important;
+            }
+
+            .fd {
+                color: #9ca3af !important;
+                -webkit-text-fill-color: #9ca3af !important;
+            }
+
+            .sn {
+                background: linear-gradient(90deg, #4ade80, #22d3ee) !important;
+                -webkit-background-clip: text !important;
+                background-clip: text !important;
+                -webkit-text-fill-color: transparent !important;
+            }
+
+            .sl {
+                color: #6b7280 !important;
+                -webkit-text-fill-color: #6b7280 !important;
+            }
+
+            .sec p {
+                color: #9ca3af !important;
+                -webkit-text-fill-color: #9ca3af !important;
+            }
+
+            .foot p {
+                color: #d1d5db !important;
+                -webkit-text-fill-color: #d1d5db !important;
+            }
+
+            .foot-links a {
+                color: #d1d5db !important;
+                -webkit-text-fill-color: #d1d5db !important;
+            }
+        }
+
+        /* Layer 2 – Gmail iOS ([data-ogsc] is set by Gmail when it activates dark-mode transforms) */
+        [data-ogsc] body {
+            background: #f0f2f5 !important;
+        }
+
+        [data-ogsc] .wrap {
+            background: #f0f2f5 !important;
+        }
+
+        [data-ogsc] .hd {
+            background: #ffffff !important;
+        }
+
+        [data-ogsc] .hero {
+            background: #0d1117 !important;
+        }
+
+        [data-ogsc] .feats {
+            background: #ffffff !important;
+        }
+
+        [data-ogsc] .stat {
+            background: linear-gradient(135deg, #0d2218, #091828) !important;
+        }
+
+        [data-ogsc] .sec {
+            background: #f9fafb !important;
+        }
+
+        [data-ogsc] .foot {
+            background: #ffffff !important;
+        }
+
+        [data-ogsc] .badge {
+            color: #4ade80 !important;
+            -webkit-text-fill-color: #4ade80 !important;
+            background: rgba(74, 222, 128, 0.1) !important;
+            border-color: rgba(74, 222, 128, 0.28) !important;
+        }
+
+        [data-ogsc] .hero h1 {
+            color: #ffffff !important;
+        }
+
+        [data-ogsc] .hero-sub {
+            color: #6b7280 !important;
+            -webkit-text-fill-color: #6b7280 !important;
+        }
+
+        [data-ogsc] .feats-eyebrow {
+            color: #9ca3af !important;
+            -webkit-text-fill-color: #9ca3af !important;
+        }
+
+        [data-ogsc] .ft {
+            color: #111827 !important;
+            -webkit-text-fill-color: #111827 !important;
+        }
+
+        [data-ogsc] .fd {
+            color: #9ca3af !important;
+            -webkit-text-fill-color: #9ca3af !important;
+        }
+
+        [data-ogsc] .sl {
+            color: #6b7280 !important;
+            -webkit-text-fill-color: #6b7280 !important;
+        }
+
+        [data-ogsc] .sec p {
+            color: #9ca3af !important;
+            -webkit-text-fill-color: #9ca3af !important;
+        }
+
+        [data-ogsc] .foot p {
+            color: #d1d5db !important;
+            -webkit-text-fill-color: #d1d5db !important;
+        }
+
+        [data-ogsc] .foot-links a {
+            color: #d1d5db !important;
+            -webkit-text-fill-color: #d1d5db !important;
+        }
+
+        /* Layer 3 – Gmail scoped specificity (u+.body targets Gmail's wrapper) */
+        u+.body .hd {
+            background: #ffffff !important;
+        }
+
+        u+.body .hero {
+            background: #0d1117 !important;
+        }
+
+        u+.body .feats {
+            background: #ffffff !important;
+        }
+
+        u+.body .stat {
+            background: linear-gradient(135deg, #0d2218, #091828) !important;
+        }
+
+        u+.body .sec {
+            background: #f9fafb !important;
+        }
+
+        u+.body .foot {
+            background: #ffffff !important;
+        }
+
+        /* Layer 4 – iPhone "Inverter Cores" (Smart Invert)
+           Quando o Smart Invert está ativo, o iOS aplica filter:invert(1) no root.
+           Aplicar filter:invert(1) no .card cria dupla inversão → cores originais restauradas. */
+        @media (inverted-colors: inverted) {
+            .card {
+                filter: invert(1) !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="body">
+    <div class="wrap">
+        <div class="card">
+
+            <div class="hd">
+                <img src="https://assets.dzign-e.app/boomerang/logo.png" alt="Boomerang" height="44" />
+            </div>
+
+            <div class="hero">
+                <div class="hero-glow"></div>
+                <div class="badge">✦ &nbsp;SUBSTITUA: eyebrow</div>
+                <h1>Substitua o título<br /><span class="grad">principal aqui</span></h1>
+                <p class="hero-sub">Substitua com o subtítulo — descreva o valor central desta mensagem em duas ou três
+                    frases.</p>
+                <a href="#" class="cta-btn">Substitua o CTA &rarr;</a>
+            </div>
+
+            <div class="feats">
+                <p class="feats-eyebrow">SUBSTITUA: label da seção</p>
+                <div class="feat">
+                    <div class="fi">⛪</div>
+                    <div>
+                        <div class="ft">Substitua: título do benefício 1</div>
+                        <div class="fd">Substitua com a descrição do benefício 1.</div>
+                    </div>
+                </div>
+                <div class="feat">
+                    <div class="fi">🎨</div>
+                    <div>
+                        <div class="ft">Substitua: título do benefício 2</div>
+                        <div class="fd">Substitua com a descrição do benefício 2.</div>
+                    </div>
+                </div>
+                <div class="feat">
+                    <div class="fi">📲</div>
+                    <div>
+                        <div class="ft">Substitua: título do benefício 3</div>
+                        <div class="fd">Substitua com a descrição do benefício 3.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="sn">000+</div>
+                <div class="sl">Substitua: legenda do número</div>
+            </div>
+
+            <div class="sec">
+                <p>Substitua com texto de apoio antes do segundo botão.</p>
+                <a href="#" class="cta2">Substitua o CTA Secundário</a>
+            </div>
+
+            <div class="foot">
+                <img src="https://assets.dzign-e.app/dzigne-logotype-white-green.png" alt="dzign-e" height="18"
+                    style="margin:0 auto 18px;opacity:0.5;" />
+                <div class="foot-links">
+                    <a href="#">Descadastrar</a>
+                    <a href="#">Privacidade</a>
+                    <a href="#">Suporte</a>
+                </div>
+                <p>dzign-e Tecnologia &nbsp;&middot;&nbsp; CNPJ<br />Você recebe este email por ter demonstrado
+                    interesse no Boomerang.</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
